@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG Chatbot for Business</title>
+    <link rel="stylesheet" href="/static/css/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">KB</div>
+          <div>
+            <h1>Knowledge Chat</h1>
+            <p>SaaS support assistant</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <h2>Workspace</h2>
+          <label>
+            API key
+            <input id="apiKey" type="password" placeholder="X-API-Key" />
+          </label>
+          <label>
+            Tenant ID
+            <input id="tenantId" type="text" value="demo" />
+          </label>
+          <button id="saveAuth" class="btn secondary" type="button">Save access</button>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Knowledge bases</h2>
+            <button id="refreshKb" class="btn ghost" type="button">Refresh</button>
+          </div>
+          <form id="kbForm" class="stack">
+            <input id="kbName" type="text" placeholder="New knowledge base name" required />
+            <input id="kbDescription" type="text" placeholder="Short description" />
+            <button class="btn" type="submit">Create</button>
+          </form>
+          <ul id="kbList" class="list"></ul>
+        </section>
+
+        <section class="panel">
+          <h2>Documents</h2>
+          <label class="file-drop">
+            <input id="fileInput" type="file" accept=".pdf,.md,.txt,.html,.htm,.docx,.csv" />
+            <span>Upload PDF, Markdown, HTML, DOCX, CSV, or TXT</span>
+          </label>
+          <ul id="docList" class="list"></ul>
+        </section>
+      </aside>
+
+      <main class="chat-pane">
+        <header class="chat-header">
+          <div>
+            <h2 id="activeKbName">Select a knowledge base</h2>
+            <p id="statusLine">Answers are grounded in uploaded documents and include citations.</p>
+          </div>
+          <button id="newChat" class="btn secondary" type="button">New chat</button>
+        </header>
+
+        <section id="messages" class="messages">
+          <div class="empty-state">
+            <h3>Ask about your product docs</h3>
+            <p>Create a knowledge base, upload files, then ask a question. The assistant cites the source chunks it used.</p>
+          </div>
+        </section>
+
+        <form id="chatForm" class="composer">
+          <textarea id="chatInput" rows="2" placeholder="Ask a question about billing, onboarding, SLAs, or product setup..."></textarea>
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
